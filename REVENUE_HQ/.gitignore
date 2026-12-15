@@ -1,0 +1,15 @@
+# REVENUE_HQ lives in a PUBLIC repository. Never commit private or financial data.
+database/*.db
+database/*.db-*
+database/*.db*
+*.pre_restore*
+backups/*
+!backups/.gitkeep
+private/
+evidence/files/
+reports/out/
+execution_logs/*.log
+execution_logs/*.json
+__pycache__/
+*.pyc
+.goat_tmp*/

@@ -1,0 +1,96 @@
+{
+  "document": "GOAT 3.0 - STANDING AUTHORIZATION",
+  "instruction_received": "2026-12-14 (America/Los_Angeles), principal instruction given in a Claude Code session",
+  "evidence": "Principal instruction 'GOAT 3.0 - STANDING AUTHORIZATION' given in a Claude Code session on 2026-12-14 (America/Los_Angeles). Encoded verbatim in substance by goat/data/standing_authorization_2026-12-14.json.",
+  "default": "deny: anything not allowed below requires separate explicit principal authorization (goat.py approvals decide ... --principal-confirmed)",
+  "permissions": [
+    {
+      "key": "SA-20261214-EMPLOYMENT-APPLY",
+      "effect": "allow",
+      "granted_action": "employment_application.submit",
+      "max_exposure_cents": 0,
+      "scope": {
+        "summary": "Autonomous submission of zero-cost employment applications that satisfy EVERY condition below.",
+        "required_attestations": [
+          "meets_minimum_qualifications",
+          "position_currently_active",
+          "employer_legitimate",
+          "destination_legitimate",
+          "representations_truthful",
+          "approved_professional_information_only",
+          "role_compatible_with_known_preferences",
+          "no_application_fee",
+          "no_unusual_binding_agreement",
+          "no_financial_commitment",
+          "no_sensitive_identity_documents",
+          "no_ssn",
+          "no_banking_information",
+          "not_duplicate_application",
+          "no_deceptive_assessment",
+          "no_unsupported_representation",
+          "platform_rules_permit"
+        ],
+        "may": [
+          "tailor resume and cover letters without changing facts",
+          "use established verified preferences"
+        ],
+        "never_invent_answers_about": [
+          "security clearances", "licenses", "certifications", "work authorization", "salary minimums",
+          "relocation commitments", "start-date commitments", "criminal history", "disability disclosures",
+          "demographic disclosures", "other legally consequential representations"
+        ],
+        "must": [
+          "escalate unresolved material questions to the principal",
+          "maintain a complete submission ledger (applications table + submission evidence)"
+        ]
+      }
+    },
+    {
+      "key": "SA-20261214-EXISTING-APP-MONITOR",
+      "effect": "allow",
+      "granted_action": "existing_application.monitor",
+      "max_exposure_cents": 0,
+      "scope": {"summary": "Monitor existing applications and identify next steps."}
+    },
+    {
+      "key": "SA-20261214-EXISTING-APP-PREPARE",
+      "effect": "allow",
+      "granted_action": "existing_application.prepare_materials",
+      "max_exposure_cents": 0,
+      "scope": {"summary": "Prepare materials for existing applications (internal preparation only)."}
+    },
+    {
+      "key": "SA-20261214-FOLLOWUP-DRAFT",
+      "effect": "allow",
+      "granted_action": "followup.draft",
+      "max_exposure_cents": 0,
+      "scope": {"summary": "Draft follow-ups. Drafting only: external recruiter communications require separate authorization unless covered by another permission."}
+    },
+    {
+      "key": "SA-20261214-COMMERCIAL-PREPARE",
+      "effect": "allow",
+      "granted_action": "commercial.prepare",
+      "max_exposure_cents": 0,
+      "scope": {
+        "summary": "Prepare unlimited zero-cost commercial work product. External transmission remains subject to separate authorization.",
+        "includes": ["proposals", "customer research", "supplier research", "pricing", "demonstrations", "comparisons",
+                     "government bid documents", "partnership applications", "commercial communication drafts"]
+      }
+    },
+    {"key": "SA-20261214-DENY-SPEND", "effect": "deny", "granted_action": "financial.spend", "scope": {"restriction": "spending money"}},
+    {"key": "SA-20261214-DENY-BORROW", "effect": "deny", "granted_action": "financial.borrow", "scope": {"restriction": "borrowing money"}},
+    {"key": "SA-20261214-DENY-TRANSFER", "effect": "deny", "granted_action": "financial.transfer", "scope": {"restriction": "transferring funds"}},
+    {"key": "SA-20261214-DENY-INVEST", "effect": "deny", "granted_action": "financial.investment_trade", "scope": {"restriction": "buying or selling investments"}},
+    {"key": "SA-20261214-DENY-OPEN-ACCOUNT", "effect": "deny", "granted_action": "financial.open_account", "scope": {"restriction": "opening financial accounts"}},
+    {"key": "SA-20261214-DENY-FIN-SETTINGS", "effect": "deny", "granted_action": "financial.change_settings", "scope": {"restriction": "changing financial account settings"}},
+    {"key": "SA-20261214-DENY-SIGN", "effect": "deny", "granted_action": "legal.sign_contract", "scope": {"restriction": "signing contracts"}},
+    {"key": "SA-20261214-DENY-CERTIFY", "effect": "deny", "granted_action": "legal.certification", "scope": {"restriction": "making legal certifications"}},
+    {"key": "SA-20261214-DENY-ACCEPT-JOB", "effect": "deny", "granted_action": "employment.accept_offer", "scope": {"restriction": "accepting employment"}},
+    {"key": "SA-20261214-DENY-GOV-BID", "effect": "deny", "granted_action": "government.submit_bid", "scope": {"restriction": "submitting government bids"}},
+    {"key": "SA-20261214-DENY-NEW-ACCOUNT", "effect": "deny", "granted_action": "account.create", "scope": {"restriction": "creating new external accounts"}},
+    {"key": "SA-20261214-DENY-PUBLISH", "effect": "deny", "granted_action": "publish.public_content", "scope": {"restriction": "publishing public content"}},
+    {"key": "SA-20261214-DENY-UNSOLICITED", "effect": "deny", "granted_action": "communication.unsolicited_commercial", "scope": {"restriction": "sending unsolicited commercial communications"}},
+    {"key": "SA-20261214-DENY-SENSITIVE", "effect": "deny", "granted_action": "disclosure.sensitive_personal_info", "scope": {"restriction": "disclosing sensitive personal information"}},
+    {"key": "SA-20261214-DENY-SCHEDULE", "effect": "deny", "granted_action": "schedule.commit_personal_time", "scope": {"restriction": "committing the principal's personal schedule"}}
+  ]
+}
